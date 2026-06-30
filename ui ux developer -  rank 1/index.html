@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nimbus - UI/UX Designer Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fcfcfc;
+            overflow-x: hidden;
+        }
+
+        /* Custom blob background accents mirroring the image */
+        .yellow-blob-1 {
+            border-radius: 40% 60% 60% 40% / 50% 30% 70% 50%;
+            background: #ffcc00;
+        }
+        .yellow-blob-2 {
+            border-radius: 50% 50% 30% 70% / 50% 60% 40% 60%;
+            background: #ffcc00;
+        }
+        .dark-blob {
+            border-radius: 30% 70% 70% 30% / 40% 40% 60% 60%;
+            background: #1e1e1e;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2 font-bold text-xl tracking-wider">
+                <span class="w-6 h-6 rounded-full border-4 border-yellow-400 inline-block"></span>
+                <span>NIMBUS</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex space-x-8 font-medium text-sm text-gray-600">
+                <a href="#" class="text-yellow-500 transition">Home</a>
+                <a href="#" class="hover:text-yellow-500 transition">Pages</a>
+                <a href="#" class="hover:text-yellow-500 transition">Blog</a>
+                <a href="#" class="hover:text-yellow-500 transition">Portfolio</a>
+                <a href="#" class="hover:text-yellow-500 transition">Shop</a>
+                <a href="#" class="hover:text-yellow-500 transition">Contacts</a>
+            </nav>
+
+            <!-- Socials & CTA -->
+            <div class="hidden md:flex items-center space-x-4">
+                <div class="flex space-x-3 text-gray-400 text-xs mr-4">
+                    <a href="#" class="hover:text-black transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-black transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-black transition"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="hover:text-black transition"><i class="fas fa-search text-sm pl-2"></i></a>
+                </div>
+                <button class="bg-black text-white px-5 py-2 rounded text-xs tracking-wider uppercase font-semibold hover:bg-yellow-500 hover:text-black transition duration-300">
+                    Contact Me
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white w-full border-t border-gray-100 px-6 py-4 space-y-3 shadow-lg">
+            <a href="#" class="block text-yellow-500 font-medium">Home</a>
+            <a href="#" class="block text-gray-600 hover:text-yellow-500 transition">Pages</a>
+            <a href="#" class="block text-gray-600 hover:text-yellow-500 transition">Blog</a>
+            <a href="#" class="block text-gray-600 hover:text-yellow-500 transition">Portfolio</a>
+            <a href="#" class="block text-gray-600 hover:text-yellow-500 transition">Shop</a>
+            <a href="#" class="block text-gray-600 hover:text-yellow-500 transition">Contacts</a>
+            <hr class="my-2 border-gray-100">
+            <button class="w-full bg-black text-white py-2 rounded text-xs uppercase font-semibold">Contact Me</button>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO CONTAINER -->
+    <main class="pt-24 max-w-7xl mx-auto px-6 relative">
+        
+        <!-- Hero Content Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-8 pb-16 relative">
+            
+            <!-- Left Abstract Shapes Decorating Grid (Hidden on tiny screens) -->
+            <div class="absolute -left-12 top-1/4 w-40 h-40 dark-blob opacity-90 hidden sm:block -z-10" data-aos="fade-right" data-aos-delay="400"></div>
+
+            <!-- Left Info Text -->
+            <div class="lg:col-span-6 z-10" data-aos="fade-up" data-aos-duration="1000">
+                <span class="text-gray-200 text-7xl font-bold block select-none pointer-events-none absolute -top-10 left-0 -z-10">Ameli</span>
+                <h1 class="text-3xl sm:text-5xl font-bold text-gray-900 leading-tight">
+                    Hi! I'm Ameli Nimbus -
+                </h1>
+                <h2 class="text-3xl sm:text-5xl font-bold text-yellow-500 mt-1">
+                    UI/UX Designer
+                </h2>
+                <p class="text-gray-500 text-xs sm:text-sm mt-4 max-w-md leading-relaxed">
+                    Product Designer and Digital Creative Director working in design field for 13 years so far, specialized in UI/UX, Branding and digital designs.
+                </p>
+
+                <!-- Contact Meta Grid -->
+                <div class="grid grid-cols-2 gap-4 mt-6 max-w-sm text-xs sm:text-sm">
+                    <div>
+                        <span class="font-bold block text-gray-800">Email:</span>
+                        <a href="mailto:nimbus2000@mail.com" class="text-gray-500 hover:text-yellow-500 transition">nimbus2000@mail.com</a>
+                    </div>
+                    <div>
+                        <span class="font-bold block text-gray-800">Behance:</span>
+                        <a href="#" class="text-gray-500 hover:text-yellow-500 transition">behance.net/nimbus2000</a>
+                    </div>
+                </div>
+
+                <!-- Action CTA Buttons -->
+                <div class="flex space-x-4 mt-8">
+                    <button class="bg-yellow-500 text-black px-6 py-3 rounded text-xs font-bold tracking-wider uppercase shadow-md hover:bg-black hover:text-white transition-all duration-300 transform hover:-translate-y-1">
+                        Download CV
+                    </button>
+                    <button class="bg-black text-white px-6 py-3 rounded text-xs font-bold tracking-wider uppercase shadow-md hover:bg-yellow-500 hover:text-black transition-all duration-300 transform hover:-translate-y-1">
+                        Hire Me Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Visual Image (Yellow Blob Display) -->
+            <div class="lg:col-span-6 relative flex justify-center items-center mt-12 lg:mt-0" data-aos="zoom-in" data-aos-duration="1200">
+                <!-- Massive Organic Yellow Shape Backdrop -->
+                <div class="w-72 h-72 sm:w-[450px] sm:h-[450px] yellow-blob-1 absolute transform rotate-12 transition-transform duration-700 hover:rotate-45"></div>
+                <!-- Profile Image Asset Placeholder -->
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" 
+                     alt="Ameli Nimbus Portrait" 
+                     class="w-64 h-64 sm:w-[380px] sm:h-[380px] object-cover rounded-full relative z-10 border-8 border-white shadow-2xl transition-transform duration-500 hover:scale-105">
+            </div>
+        </section>
+
+        <!-- Dynamic Category Tri-Cards Overlay -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 py-8 relative z-20">
+            <!-- Card 1 -->
+            <div class="bg-white p-5 rounded-xl shadow-md border-b-4 border-black flex items-center space-x-4 transform transition duration-300 hover:-translate-y-2 hover:shadow-xl" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center">
+                    <i class="fas fa-check text-sm"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm">UI/UX Designer</h3>
+                    <p class="text-xs text-gray-400">Creative websites for you</p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="bg-white p-5 rounded-xl shadow-md border-b-4 border-yellow-500 flex items-center space-x-4 transform transition duration-300 hover:-translate-y-2 hover:shadow-xl" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-10 h-10 rounded-full bg-yellow-400 text-black flex items-center justify-center">
+                    <i class="fas fa-bolt text-sm"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm">Photographer</h3>
+                    <p class="text-xs text-gray-400">Awesome photo & video</p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="bg-white p-5 rounded-xl shadow-md border-b-4 border-gray-200 flex items-center space-x-4 transform transition duration-300 hover:-translate-y-2 hover:shadow-xl" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-10 h-10 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center">
+                    <i class="fas fa-user-tie text-sm"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm">Freelancer</h3>
+                    <p class="text-xs text-gray-400">You can hire me now</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-100">
+
+        <!-- SECTION 2: BIOGRAPHY & SOCIAL PROOFS -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center py-8">
+            
+            <!-- Left Creative Dynamic Layout Image Grid -->
+            <div class="lg:col-span-5 relative flex justify-center items-center order-2 lg:order-1" data-aos="fade-right" data-aos-duration="1000">
+                <div class="w-64 h-64 sm:w-[350px] sm:h-[350px] yellow-blob-2 absolute -z-10"></div>
+                <div class="absolute top-4 left-4 text-gray-900 font-extrabold text-3xl sm:text-5xl z-20 select-none pointer-events-none transform -rotate-12">
+                    Hi There!
+                </div>
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80" 
+                     alt="Ameli Secondary" 
+                     class="w-56 h-72 sm:w-[280px] sm:h-[380px] object-cover rounded-2xl shadow-xl transform rotate-3 hover:rotate-0 transition duration-500 z-10">
+            </div>
+
+            <!-- Right Summary Bio Detail -->
+            <div class="lg:col-span-7 space-y-6 order-1 lg:order-2" data-aos="fade-left" data-aos-duration="1000">
+                <div class="flex items-start space-x-3">
+                    <span class="text-xs text-gray-400 transform rotate-90 origin-left inline-block mt-2 font-mono tracking-widest uppercase">About Me</span>
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight">
+                            Need Creative Design?<br>I can Help You!
+                        </h2>
+                    </div>
+                </div>
+
+                <p class="text-gray-500 text-xs sm:text-sm leading-relaxed max-w-xl">
+                    Product Designer and Digital Creative Director working in design field for 13 years so far, specialized in UI/UX, Branding and digital designs. These are the words we live by in everything we do. Every story we tell, every brand we build, and every interaction we create must not only look beautiful, beautifully, too.
+                </p>
+
+                <div class="pt-4">
+                    <h4 class="text-xs font-bold tracking-wider uppercase mb-3 text-gray-700">You Can Follow Me also Here:</h4>
+                    <div class="flex flex-wrap gap-3 text-white text-xs font-bold">
+                        <a href="#" class="bg-blue-600 px-4 py-2 rounded flex items-center space-x-2 transition transform hover:-translate-y-1 hover:shadow-lg">
+                            <i class="fab fa-behance"></i> <span>BEHANCE</span>
+                        </a>
+                        <a href="#" class="bg-pink-500 px-4 py-2 rounded flex items-center space-x-2 transition transform hover:-translate-y-1 hover:shadow-lg">
+                            <i class="fab fa-dribbble"></i> <span>DRIBBBLE</span>
+                        </a>
+                        <a href="#" class="bg-yellow-500 text-black px-4 py-2 rounded flex items-center space-x-2 transition transform hover:-translate-y-1 hover:shadow-lg">
+                            <i class="fab fa-instagram"></i> <span>INSTAGRAM</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-100">
+
+        <!-- SECTION 3: SKILLS & DISCIPLINE MATRIX GRID -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-8 pb-24">
+            
+            <!-- Left Data Metrics Bars -->
+            <div class="lg:col-span-6 space-y-6" data-aos="fade-up" data-aos-duration="1000">
+                <div class="flex items-start space-x-3">
+                    <span class="text-xs text-gray-400 transform rotate-90 origin-left inline-block mt-2 font-mono tracking-widest uppercase">My Skills</span>
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">
+                            What My Design<br>Skills Included
+                        </h2>
+                    </div>
+                </div>
+                <p class="text-gray-500 text-xs sm:text-sm max-w-md leading-relaxed">
+                    These are the words we live by in everything we do. Every story we tell, every brand we build, and every interaction we create must not only look beautiful.
+                </p>
+
+                <!-- Progress Metric Bars block -->
+                <div class="space-y-4 pt-4 max-w-md text-xs font-bold tracking-wider text-gray-700">
+                    <!-- Progress Item 1 -->
+                    <div>
+                        <div class="flex justify-between mb-1 uppercase">
+                            <span>Photoshop</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+                            <div class="bg-yellow-500 h-full rounded-full transition-all duration-1000" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <!-- Progress Item 2 -->
+                    <div>
+                        <div class="flex justify-between mb-1 uppercase">
+                            <span>Illustrator</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+                            <div class="bg-yellow-500 h-full rounded-full transition-all duration-1000" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <!-- Progress Item 3 -->
+                    <div>
+                        <div class="flex justify-between mb-1 uppercase">
+                            <span>Sketch</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+                            <div class="bg-yellow-500 h-full rounded-full transition-all duration-1000" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Quadrant Identity Metric Cards -->
+            <div class="lg:col-span-6 grid grid-cols-2 gap-6 relative" data-aos="zoom-in-up" data-aos-duration="1200">
+                <!-- Tiny organic visual anchor shapes behind grid -->
+                <div class="absolute -right-6 bottom-4 w-24 h-24 dark-blob opacity-80 -z-10"></div>
+                
+                <!-- Quadrant Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md text-center border border-gray-50 flex flex-col items-center justify-center group hover:bg-black transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center mb-3 group-hover:bg-yellow-500 transition">
+                        <i class="fas fa-layer-group text-lg text-gray-700 group-hover:text-black"></i>
+                    </div>
+                    <h4 class="font-bold text-xs sm:text-sm tracking-wide text-gray-900 group-hover:text-white transition">UI/UX Design</h4>
+                </div>
+
+                <!-- Quadrant Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md text-center border border-gray-50 flex flex-col items-center justify-center group hover:bg-black transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center mb-3 group-hover:bg-yellow-500 transition">
+                        <i class="fas fa-bezier-curve text-lg text-gray-700 group-hover:text-black"></i>
+                    </div>
+                    <h4 class="font-bold text-xs sm:text-sm tracking-wide text-gray-900 group-hover:text-white transition">Graphic Design</h4>
+                </div>
+
+                <!-- Quadrant Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md text-center border border-gray-50 flex flex-col items-center justify-center group hover:bg-black transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center mb-3 group-hover:bg-yellow-500 transition">
+                        <i class="fas fa-film text-lg text-gray-700 group-hover:text-black"></i>
+                    </div>
+                    <h4 class="font-bold text-xs sm:text-sm tracking-wide text-gray-900 group-hover:text-white transition">Motion Design</h4>
+                </div>
+
+                <!-- Quadrant Card 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md text-center border border-gray-50 flex flex-col items-center justify-center group hover:bg-black transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center mb-3 group-hover:bg-yellow-500 transition">
+                        <i class="fas fa-camera text-lg text-gray-700 group-hover:text-black"></i>
+                    </div>
+                    <h4 class="font-bold text-xs sm:text-sm tracking-wide text-gray-900 group-hover:text-white transition">Photo Retouch</h4>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER SIGNATURE -->
+    <footer class="bg-white border-t border-gray-100 py-6 text-center text-xs text-gray-400">
+        <p>&copy; 2026 Nimbus Portfolio Studio. Built clean, animated and fully responsive.</p>
+    </footer>
+
+    <!-- AOS Script Initialization -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init Scroll Animation Library
+        AOS.init({
+            once: true,
+            duration: 800
+        });
+
+        // Mobile Menu Interaction Trigger
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Bento Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Acme&family=Berkshire+Swash&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Bungee&family=Chelsea+Market&family=Dancing+Script:wght@400..700&family=Italianno&family=Mogra&family=Playwrite+NO:wght@100..400&family=Saira+Stencil:ital,wght@0,100..900;1,100..900&family=Six+Caps&family=Syne+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --accent-color: #000000;
+            --card-bg: #f8f9fa;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Acme', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 4rem 2rem;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 0, 0, 0.03), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 0, 0, 0.02), transparent 25%);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        h1 {
+            font-family: 'Berkshire Swash', cursive;
+            font-size: 4.5rem;
+            font-weight: 400;
+            color: #000000;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        
+        p.subtitle {
+            font-family: 'Chelsea Market', cursive;
+            color: #475569;
+            font-size: 1.2rem;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .filter-btn {
+            background: #ffffff;
+            border: 1px solid #000000;
+            color: #000000;
+            padding: 0.75rem 2rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: 'Syne Mono', monospace;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #000000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .filter-btn:hover::before, .filter-btn.active::before {
+            opacity: 1;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            color: #ffffff;
+            border-color: #000000;
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-auto-rows: 280px;
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(4, 1fr);
+                grid-auto-rows: 300px;
+            }
+            .span-col-2 { grid-column: span 2; }
+            .span-col-3 { grid-column: span 3; }
+            .span-col-4 { grid-column: span 4; }
+            .span-row-2 { grid-row: span 2; }
+        }
+
+        .bento-item {
+            position: relative;
+            border-radius: 32px;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .bento-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+            filter: grayscale(0%) brightness(0.95);
+        }
+
+        .bento-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.1) 60%, transparent 100%);
+            opacity: 0.7;
+            transition: opacity 0.5s ease;
+        }
+
+        .bento-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            border-color: rgba(0,0,0,0.1);
+        }
+
+        .bento-item:hover img {
+            transform: scale(1.08);
+            filter: grayscale(0%) brightness(1.05);
+        }
+
+        .bento-item:hover::after {
+            opacity: 0.85;
+        }
+
+        .item-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2.5rem;
+            z-index: 2;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .bento-item:hover .item-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .item-category {
+            font-family: 'Saira Stencil', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 800;
+            color: #a78bfa;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+            background: rgba(167, 139, 250, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+        }
+
+        .item-title {
+            font-family: 'Mogra', cursive;
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 400;
+            line-height: 1.2;
+            color: #ffffff;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.8);
+        }
+
+        /* Category specific accent colors */
+        .category-abstract .item-category { color: #f472b6; background: rgba(244, 114, 182, 0.2); }
+        .category-architecture .item-category { color: #60a5fa; background: rgba(96, 165, 250, 0.2); }
+        .category-landscape .item-category { color: #34d399; background: rgba(52, 211, 153, 0.2); }
+        .category-portrait .item-category { color: #fbbf24; background: rgba(251, 191, 36, 0.2); }
+        .category-wildlife .item-category { color: #fb7185; background: rgba(251, 113, 133, 0.2); }
+
+
+        .bento-item.hide {
+            display: none;
+        }
+
+        .bento-item.show {
+            animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(30px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Creative Vision</h1>
+        <p class="subtitle">Explore a curated collection of visual stories across five distinct dimensions in our immersive bento grid experience.</p>
+    </header>
+
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">All Works</button>
+        <button class="filter-btn" data-filter="landscape">Landscapes</button>
+        <button class="filter-btn" data-filter="portrait">Portraits</button>
+        <button class="filter-btn" data-filter="architecture">Architecture</button>
+        <button class="filter-btn" data-filter="abstract">Abstract</button>
+        <button class="filter-btn" data-filter="wildlife">Wildlife</button>
+    </div>
+
+    <div class="bento-grid" id="gallery">
+        <!-- Item 1: Large Feature -->
+        <div class="bento-item span-col-2 span-row-2 category-abstract" data-category="abstract">
+            <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Abstract Art">
+            <div class="item-content">
+                <span class="item-category">Abstract</span>
+                <h3 class="item-title">Ethereal Fluidity</h3>
+            </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="bento-item category-landscape" data-category="landscape">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mountain Landscape">
+            <div class="item-content">
+                <span class="item-category">Landscape</span>
+                <h3 class="item-title">Alpine Echoes</h3>
+            </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="bento-item category-architecture" data-category="architecture">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern Architecture">
+            <div class="item-content">
+                <span class="item-category">Architecture</span>
+                <h3 class="item-title">Glass Canyons</h3>
+            </div>
+        </div>
+
+        <!-- Item 4: Wide -->
+        <div class="bento-item span-col-2 category-wildlife" data-category="wildlife">
+            <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Lion">
+            <div class="item-content">
+                <span class="item-category">Wildlife</span>
+                <h3 class="item-title">The Sovereign</h3>
+            </div>
+        </div>
+
+        <!-- Item 5: Tall -->
+        <div class="bento-item span-row-2 category-portrait" data-category="portrait">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Portrait">
+            <div class="item-content">
+                <span class="item-category">Portrait</span>
+                <h3 class="item-title">Neon Shadows</h3>
+            </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="bento-item category-abstract" data-category="abstract">
+            <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Abstract Colors">
+            <div class="item-content">
+                <span class="item-category">Abstract</span>
+                <h3 class="item-title">Chromatic Drift</h3>
+            </div>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="bento-item category-architecture" data-category="architecture">
+            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior Architecture">
+            <div class="item-content">
+                <span class="item-category">Architecture</span>
+                <h3 class="item-title">Minimalist Lines</h3>
+            </div>
+        </div>
+
+        <!-- Item 8: Wide Feature -->
+        <div class="bento-item span-col-3 category-landscape" data-category="landscape">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Misty Forest">
+            <div class="item-content">
+                <span class="item-category">Landscape</span>
+                <h3 class="item-title">Whispering Woods</h3>
+            </div>
+        </div>
+
+        <!-- Item 9 -->
+        <div class="bento-item category-wildlife" data-category="wildlife">
+            <img src="https://images.unsplash.com/photo-1456926631375-92c8ce872def?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Leopard">
+            <div class="item-content">
+                <span class="item-category">Wildlife</span>
+                <h3 class="item-title">Silent Hunter</h3>
+            </div>
+        </div>
+
+        <!-- Item 10: Tall -->
+        <div class="bento-item span-row-2 category-portrait" data-category="portrait">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Male Portrait">
+            <div class="item-content">
+                <span class="item-category">Portrait</span>
+                <h3 class="item-title">Quiet Confidence</h3>
+            </div>
+        </div>
+        
+        <!-- Item 11: Wide -->
+        <div class="bento-item span-col-2 category-architecture" data-category="architecture">
+            <img src="https://images.unsplash.com/photo-1428366890462-dd4baecf492b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Cityscape">
+            <div class="item-content">
+                <span class="item-category">Architecture</span>
+                <h3 class="item-title">Urban Pulse</h3>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const bentoItems = document.querySelectorAll('.bento-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    bentoItems.forEach(item => {
+                        // Reset animations
+                        item.classList.remove('show', 'hide');
+                        
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            // Small delay for staggered effect could be added here
+                            setTimeout(() => {
+                                item.classList.remove('hide');
+                                item.classList.add('show');
+                            }, 50);
+                        } else {
+                            item.classList.add('hide');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

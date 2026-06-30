@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neomorphic Portfolio</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">NeoDev.</a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="container hero-content">
+            <div class="hero-text gs-reveal">
+                <h1>Hi, I'm Alex<br><span class="text-accent">Full Stack Developer</span></h1>
+                <p>I build seamless digital experiences utilizing modern technologies and elegant design systems.</p>
+                <div style="display: flex; gap: 20px;">
+                    <a href="#projects" class="neo-button">View Work</a>
+                    <a href="https://github.com" target="_blank" class="neo-icon-btn"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" class="neo-icon-btn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="hero-image gs-reveal-img">
+                <div class="hero-img-wrap">
+                    <div class="hero-img-inner">
+                        <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=800&auto=format&fit=crop" alt="Developer">
+                    </div>
+                </div>
+                <!-- Floating Elements -->
+                <div class="floating-circle fc-1 para-element" data-speed="0.5"></div>
+                <div class="floating-circle fc-2 para-element" data-speed="-0.3"></div>
+                <div class="floating-circle fc-3 para-element" data-speed="0.8"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title gs-reveal">My Toolbox</h2>
+            <div class="skills-grid">
+                
+                <div class="skill-item gs-stagger">
+                    <div class="neo-box skill-icon">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <div class="skill-name">React</div>
+                    <div class="neo-box-inner skill-bar-wrap">
+                        <div class="skill-bar" data-width="90%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item gs-stagger">
+                    <div class="neo-box skill-icon">
+                        <i class="fab fa-node-js"></i>
+                    </div>
+                    <div class="skill-name">Node.js</div>
+                    <div class="neo-box-inner skill-bar-wrap">
+                        <div class="skill-bar" data-width="85%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item gs-stagger">
+                    <div class="neo-box skill-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <div class="skill-name">Python</div>
+                    <div class="neo-box-inner skill-bar-wrap">
+                        <div class="skill-bar" data-width="80%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item gs-stagger">
+                    <div class="neo-box skill-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="skill-name">PostgreSQL</div>
+                    <div class="neo-box-inner skill-bar-wrap">
+                        <div class="skill-bar" data-width="75%"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title gs-reveal">Featured Projects</h2>
+            <div class="projects-grid">
+                
+                <div class="neo-box project-card gs-reveal">
+                    <div class="neo-box-inner project-img-wrap">
+                        <div class="project-img-inner">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" alt="Project 1">
+                        </div>
+                    </div>
+                    <h3>Finance Dashboard</h3>
+                    <p class="text-light">A real-time analytics dashboard with complex data visualization and state management.</p>
+                    <div class="project-tags">
+                        <span class="neo-box-inner tag">React</span>
+                        <span class="neo-box-inner tag">D3.js</span>
+                        <span class="neo-box-inner tag">Node</span>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <a href="#" class="neo-icon-btn" style="display: inline-flex;"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+
+                <div class="neo-box project-card gs-reveal">
+                    <div class="neo-box-inner project-img-wrap">
+                        <div class="project-img-inner">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Project 2">
+                        </div>
+                    </div>
+                    <h3>E-Commerce Platform</h3>
+                    <p class="text-light">Full stack headless e-commerce solution with integrated payment gateways and CMS.</p>
+                    <div class="project-tags">
+                        <span class="neo-box-inner tag">Next.js</span>
+                        <span class="neo-box-inner tag">Stripe</span>
+                        <span class="neo-box-inner tag">Prisma</span>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <a href="#" class="neo-icon-btn" style="display: inline-flex;"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title gs-reveal">Let's Connect</h2>
+            <div class="neo-box contact-wrap gs-reveal">
+                <form action="#" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <input type="text" class="neo-input" placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="neo-input" placeholder="Your Email">
+                    </div>
+                    <div class="form-group">
+                        <textarea class="neo-input" placeholder="Your Message"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="neo-button">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px 0; color: var(--text-light);">
+        <p>&copy; 2024 NeoDev. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Custom GSAP Logic -->
+    <script src="script.js"></script>
+</body>
+</html>

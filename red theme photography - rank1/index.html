@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAW / MONO — Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0d0d0d;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-oswald {
+            font-family: 'Oswald', sans-serif;
+        }
+        /* Custom clip paths for the sharp, angular look from the image */
+        .clip-left {
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+        }
+        .clip-right {
+            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <div id="loader" class="fixed inset-0 bg-black z-50 flex flex-col justify-center items-center pointer-events-none">
+        <div class="overflow-hidden mb-2">
+            <h1 id="loader-text" class="text-6xl md:text-8xl font-bold tracking-tighter uppercase text-red-600 translation-y-full">JEGATHEESH //</h1>
+        </div>
+        <div id="loader-bar" class="w-0 h-[2px] bg-white transition-all duration-300"></div>
+    </div>
+
+    <nav class="fixed top-0 left-0 w-full z-40 bg-black/80 backdrop-blur-md border-b border-zinc-900 px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-bold tracking-widest text-red-600">R W // M N</div>
+        <div class="hidden md:flex space-x-8 text-sm font-semibold tracking-widest uppercase">
+            <a href="#" class="hover:text-red-600 transition">Gallery</a>
+            <a href="#" class="hover:text-red-600 transition">Exhibitions</a>
+            <a href="#" class="hover:text-red-600 transition">About</a>
+            <a href="#" class="hover:text-red-600 transition">Bookings</a>
+        </div>
+        <button class="bg-red-600 text-white px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-black transition">Get Prints</button>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden bg-zinc-950 pt-16">
+<div id="hero-bg" 
+class="absolute inset-0 bg-cover bg-center opacity-40 scale-110" 
+style="background-image: url('./WhatsApp\ Image\ 2026-06-08\ at\ 11.23.16\ AM.jpegHGBH');">
+</div>
+        
+        <div class="relative z-10 text-center px-4">
+            <div class="border-4 border-white inline-block p-6 mb-6 backdrop-blur-sm">
+                <h2 class="text-4xl md:text-7xl font-bold tracking-widest uppercase leading-none">VISUAL<br><span class="text-red-600">JEGATHEESH</span></h2>
+            </div>
+            <p class="text-zinc-400 max-w-md mx-auto uppercase tracking-widest text-xs">Capturing raw street culture and heavy contrast formatting.</p>
+        </div>
+
+        <div class="absolute bottom-10 left-0 w-full overflow-hidden bg-red-600 py-2 rotate-[-2deg] z-20">
+            <div id="marquee" class="flex whitespace-nowrap text-black font-bold text-xl uppercase tracking-widest gap-10">
+                <span>STREET PHOTOGRAPHY • HIGH CONTRAST • MONOCHROME • GRAIN IS GOOD • STREET PHOTOGRAPHY • HIGH CONTRAST • MONOCHROME • GRAIN IS GOOD • </span>
+                <span>STREET PHOTOGRAPHY • HIGH CONTRAST • MONOCHROME • GRAIN IS GOOD • STREET PHOTOGRAPHY • HIGH CONTRAST • MONOCHROME • GRAIN IS GOOD • </span>
+            </div>
+        </div>
+    </section>
+
+    <section class="min-h-screen grid grid-cols-1 md:grid-cols-2 relative overflow-hidden bg-black">
+        <div class="bg-red-600 flex flex-col justify-center p-12 md:p-24 clip-left z-10 match-height panel">
+            <span class="text-black font-bold text-sm tracking-widest mb-2">// LATEST PRINT DROP</span>
+            <h3 class="text-4xl md:text-6xl font-bold uppercase mb-6 leading-tight">THE BERLIN<br>UNDERGROUND</h3>
+            <p class="text-zinc-900 font-medium max-w-md mb-8">
+                A 12-part limited documentary series captured on 35mm high-speed pushed film. Raw, unedited glimpses into subculture spaces.
+            </p>
+            <div>
+                <a href="#" class="inline-block border-2 border-black text-black font-bold uppercase tracking-wider px-6 py-3 hover:bg-black hover:text-white transition">View Collection</a>
+            </div>
+        </div>
+        <div class="relative min-h-[50vh] md:min-h-screen overflow-hidden">
+            <div class="reveal-img absolute inset-0 bg-cover bg-center scale-120" style="background-image: url('https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=2000');"></div>
+        </div>
+    </section>
+    <!-- PHOTO GALLERY SECTION -->
+<section class="py-24 bg-black border-t border-zinc-900 px-4 md:px-12">
+    <!-- Section Title -->
+    <div class="max-w-7xl mx-auto mb-16 flex flex-col md:flex-row justify-between items-end gap-4">
+        <div>
+            <span class="text-red-600 font-bold text-xs tracking-widest uppercase">// VISUAL ARCHIVE</span>
+            <h2 class="text-5xl md:text-7xl font-bold uppercase font-oswald tracking-tight">SELECTED SHOTS</h2>
+        </div>
+        <p class="text-zinc-500 max-w-xs text-xs uppercase tracking-widest leading-relaxed">
+            Hover to break the frame. Click to view raw resolution data.
+        </p>
+    </div>
+
+    <!-- Asymmetric Grid Structure (Inspired by image_04394b.jpg layout) -->
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[250px] md:auto-rows-[300px]">
+        
+        <!-- Item 1: Tall Vertical (Left side focus) -->
+        <div class="gallery-item group relative overflow-hidden md:col-span-4 md:row-span-2 cursor-pointer" 
+             data-image="https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=1000"
+             data-caption="Berlin Underground // 2026">
+            <div class="gallery-img absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-110 group-hover:rotate-1" 
+                 style="background-image: url('https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=1000');"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
+                <span class="text-red-500 text-xs font-bold font-oswald tracking-widest">01 / DOCUMENTARY</span>
+                <h4 class="text-xl font-bold uppercase">BERLIN UNDERGROUND</h4>
+            </div>
+        </div>
+
+        <!-- Item 2: Wide Horizontal -->
+        <div class="gallery-item group relative overflow-hidden md:col-span-8 md:row-span-1 cursor-pointer"
+             data-image="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200"
+             data-caption="Stage Front Flash // Live Music">
+            <div class="gallery-img absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" 
+                 style="background-image: url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200');"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
+                <span class="text-red-500 text-xs font-bold font-oswald tracking-widest">02 / MUSIC</span>
+                <h4 class="text-xl font-bold uppercase">STAGE FRONT FLASH</h4>
+            </div>
+        </div>
+
+        <!-- Item 3: Square Block -->
+        <div class="gallery-item group relative overflow-hidden md:col-span-5 md:row-span-1 cursor-pointer"
+             data-image="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=1000"
+             data-caption="Raw Contrast Cityscapes">
+            <div class="gallery-img absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-110" 
+                 style="background-image: url('https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=1000');"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
+                <span class="text-red-500 text-xs font-bold font-oswald tracking-widest">03 / STREET</span>
+                <h4 class="text-xl font-bold uppercase">RAW CONTRAST</h4>
+            </div>
+        </div>
+
+        <!-- Item 4: Small Graphic Block -->
+        <div class="gallery-item group relative overflow-hidden md:col-span-3 md:row-span-1 cursor-pointer"
+             data-image="https://images.unsplash.com/photo-1603112511584-466373292441?q=80&w=800"
+             data-caption="Grain Exploration // Noise Series">
+            <div class="gallery-img absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-110 group-hover:-rotate-1" 
+                 style="background-image: url('https://images.unsplash.com/photo-1603112511584-466373292441?q=80&w=800');"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
+                <span class="text-red-500 text-xs font-bold font-oswald tracking-widest">04 / PORTRAIT</span>
+                <h4 class="text-xl font-bold uppercase">GRAIN NOISE</h4>
+            </div>
+        </div>
+
+        <!-- Item 5: Massive Feature Showcase Block -->
+        <div class="gallery-item group relative overflow-hidden md:col-span-12 md:row-span-2 cursor-pointer"
+             data-image="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=2070"
+             data-caption="Late Night Studio Sessions">
+            <div class="gallery-img absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" 
+                 style="background-image: url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=2070');"></div>
+            <!-- Red Overlapping Badge Style from image_04394b.jpg -->
+            <div class="absolute top-0 left-0 bg-red-600 text-black px-6 py-2 font-bold uppercase tracking-widest text-sm z-10 font-oswald shadow-lg">
+                FEATURED WORK
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent p-8 flex flex-col justify-end">
+                <span class="text-red-500 text-sm font-bold font-oswald tracking-widest mb-1">// STUDIO</span>
+                <h3 class="text-3xl md:text-5xl font-bold uppercase font-oswald">ANALOG AMPLITUDE</h3>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FULLSCREEN DYNAMIC LIGHTBOX -->
+<div id="lightbox" class="fixed inset-0 bg-black/95 z-50 flex flex-col justify-center items-center opacity-0 pointer-events-none transition-opacity duration-300">
+    <!-- Close Button -->
+    <button id="close-lightbox" class="absolute top-6 right-6 text-white text-4xl font-light hover:text-red-500 transition cursor-pointer">&times;</button>
+    
+    <!-- Image Wrapper with Reveal Effect -->
+    <div class="max-w-4xl max-h-[80vh] px-4 flex justify-center items-center overflow-hidden">
+        <img id="lightbox-img" src="" alt="Active View" class="max-w-full max-h-[75vh] object-contain scale-95 transition-transform duration-500">
+    </div>
+    
+    <!-- Caption text matching the grid elements -->
+    <p id="lightbox-caption" class="text-white font-oswald uppercase tracking-widest text-lg mt-6 border-b border-red-600 pb-2"></p>
+</div>
+
+    <section class="py-24 bg-zinc-950 border-y border-zinc-900 px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="border-t border-red-600 pt-6 scroll-reveal">
+                <h4 class="text-zinc-500 font-bold mb-4">01 / ARCHIVE SERIES</h4>
+                <ul class="space-y-3 font-oswald text-lg uppercase tracking-wider text-zinc-300">
+                    <li class="hover:text-red-500 cursor-pointer transition">• TOKYO DRIFT (2022)</li>
+                    <li class="hover:text-red-500 cursor-pointer transition">• BRUTALIST LONDON (2023)</li>
+                    <li class="hover:text-red-500 cursor-pointer transition">• NYC BLUES (2024)</li>
+                </ul>
+            </div>
+            <div class="text-center scroll-reveal">
+                <div class="overflow-hidden inline-block mb-4">
+                    <img src="https://images.unsplash.com/photo-1603112511584-466373292441?q=80&w=600" alt="Center Art" class="w-full max-w-xs mx-auto hover:scale-105 transition-transform duration-500">
+                </div>
+                <h3 class="font-oswald text-2xl uppercase tracking-widest text-red-600">EXHIBITION LOOP</h3>
+            </div>
+            <div class="border-t border-red-600 pt-6 scroll-reveal">
+                <h4 class="text-zinc-500 font-bold mb-4">02 / AWARDS & SHOWS</h4>
+                <ul class="space-y-3 font-oswald text-lg uppercase tracking-wider text-zinc-300">
+                    <li class="hover:text-red-500 cursor-pointer transition">• TATE MODERN COLLAB</li>
+                    <li class="hover:text-red-500 cursor-pointer transition">• MONO AWARDS '25</li>
+                    <li class="hover:text-red-500 cursor-pointer transition">• INDEPENDENT GALLERY NYC</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- HORIZONTAL IMMERSIVE EXHIBITIONS -->
+<section id="exhibition-pin-space" class="relative bg-black h-screen overflow-hidden">
+    
+    <!-- Fixed Section Title Overlay -->
+    <div class="absolute top-24 left-6 md:left-12 z-30 pointer-events-none">
+        <span class="text-red-600 font-bold text-xs tracking-widest uppercase block mb-1">// GLOBAL TOUR</span>
+        <h2 class="text-5xl md:text-7xl font-bold uppercase font-oswald tracking-tight text-white mix-blend-difference">
+            EXHIBITIONS '26
+        </h2>
+    </div>
+
+    <!-- Scroll Track (This moves sideways) -->
+    <div id="horizontal-track" class="h-full flex items-center will-change-transform" style="width: 400vw;">
+        
+        <!-- Intro Screen Slide -->
+        <div class="w-screen h-full flex-shrink-0 flex items-center justify-center bg-zinc-950 px-6 relative">
+            <div class="absolute inset-0 bg-[radial-gradient(#1a1a1a_1px,transparent_1px)] [background-size:16px_16px] opacity-30"></div>
+            <div class="text-center max-w-xl z-10 exhibition-fade">
+                <p class="text-red-500 font-oswald text-2xl tracking-widest mb-4">SCROLL DOWN TO EXPLORE</p>
+                <h3 class="text-4xl md:text-6xl font-bold uppercase tracking-tighter text-zinc-100">THE WORLD THROUGH A RAW LENS</h3>
+                <div class="mt-8 w-12 h-[2px] bg-red-600 mx-auto animate-pulse"></div>
+            </div>
+        </div>
+
+        <!-- Exhibition 1: Buenos Aires -->
+        <div class="w-screen h-full flex-shrink-0 flex items-center justify-center relative bg-black px-6 md:px-24">
+            <!-- 3D Layered Background City Name -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-5 select-none pointer-events-none overflow-hidden">
+                <h4 class="text-[30vw] font-bold text-white uppercase font-oswald leading-none tracking-tighter transform translate-y-12 exo-bg-text">ARG</h4>
+            </div>
+            
+            <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center z-10">
+                <div class="relative overflow-hidden group aspect-[4/5] md:aspect-video bg-zinc-900 border border-zinc-800">
+                    <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=1000" alt="BA Show" class="w-full h-full object-cover scale-110 exo-img">
+                    <div class="absolute top-4 left-4 bg-red-600 text-black px-4 py-1 font-bold text-xs uppercase tracking-wider font-oswald">SOLD OUT</div>
+                </div>
+                <div class="exo-text">
+                    <span class="text-red-600 font-bold font-oswald text-xl tracking-widest block mb-2">OCT 12, 2026</span>
+                    <h3 class="text-4xl md:text-6xl font-bold uppercase font-oswald text-white tracking-tight mb-4">BUENOS AIRES</h3>
+                    <p class="text-zinc-400 max-w-sm text-sm mb-6 leading-relaxed">
+                        Hosting an intimate warehouse gallery showcase focusing exclusively on South American subcultures and late-night underground movements.
+                    </p>
+                    <div class="text-zinc-500 text-xs font-bold uppercase tracking-widest border-t border-zinc-800 pt-4">VENUE: GOTHAM WAREHOUSE FRAME</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exhibition 2: Santiago -->
+        <div class="w-screen h-full flex-shrink-0 flex items-center justify-center relative bg-zinc-950 px-6 md:px-24">
+            <!-- 3D Layered Background City Name -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-5 select-none pointer-events-none overflow-hidden">
+                <h4 class="text-[30vw] font-bold text-white uppercase font-oswald leading-none tracking-tighter transform -translate-y-12 exo-bg-text">CHL</h4>
+            </div>
+
+            <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center z-10">
+                <div class="exo-text order-2 md:order-1">
+                    <span class="text-red-600 font-bold font-oswald text-xl tracking-widest block mb-2">NOV 05, 2026</span>
+                    <h3 class="text-4xl md:text-6xl font-bold uppercase font-oswald text-white tracking-tight mb-4">SANTIAGO</h3>
+                    <p class="text-zinc-400 max-w-sm text-sm mb-6 leading-relaxed">
+                        An immersive presentation mapping high-grain monochrome imagery alongside analog heavy synth audio soundscapes.
+                    </p>
+                    <div class="text-zinc-500 text-xs font-bold uppercase tracking-widest border-t border-zinc-800 pt-4">VENUE: BLONDIE NOIR STUDIO</div>
+                </div>
+                <div class="relative overflow-hidden aspect-[4/5] md:aspect-video bg-zinc-900 border border-zinc-800 order-1 md:order-2">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1000" alt="Santiago Show" class="w-full h-full object-cover scale-110 exo-img">
+                    <div class="absolute top-4 right-4 bg-white text-black px-4 py-1 font-bold text-xs uppercase tracking-wider font-oswald">TICKETS OPEN</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exhibition 3: Ending Call To Action Block -->
+        <div class="w-screen h-full flex-shrink-0 flex flex-col items-center justify-center bg-red-600 text-black px-6">
+            <div class="text-center max-w-2xl">
+                <span class="font-bold text-xs uppercase tracking-widest block mb-2">// CURATORS & GALLERIES</span>
+                <h3 class="text-5xl md:text-8xl font-bold uppercase font-oswald tracking-tighter mb-6 leading-none">WANT TO BOOK A SHOW?</h3>
+                <p class="font-medium text-lg max-w-md mx-auto mb-8 opacity-90">
+                    We are currently building schedules for the 2027 rotation circuit. Let's create something loud together.
+                </p>
+                <a href="mailto:exhibits@rawmono.com" class="inline-block bg-black text-white font-bold uppercase tracking-wider font-oswald px-8 py-4 text-sm hover:bg-white hover:text-black transition duration-300 shadow-xl">
+                    REQUEST EXHIBITION PACK
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <section class="min-h-screen grid grid-cols-1 md:grid-cols-2 relative overflow-hidden bg-black">
+        <div class="relative min-h-[50vh] md:min-h-screen overflow-hidden order-2 md:order-1">
+            <div class="reveal-img absolute inset-0 bg-cover bg-center scale-120" style="background-image: url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=2070');"></div>
+        </div>
+        <div class="bg-zinc-900 flex flex-col justify-center p-12 md:p-24 clip-right order-1 md:order-2 match-height panel">
+            <span class="text-red-600 font-bold text-sm tracking-widest mb-2">// UPCOMING EXHIBITIONS</span>
+            
+            <div class="space-y-6 mt-4">
+                <div class="border-b border-zinc-800 pb-4">
+                    <p class="text-red-500 text-xs font-bold">OCT 12, 2026</p>
+                    <h4 class="text-xl font-bold uppercase font-oswald">BUENOS AIRES, ARGENTINA</h4>
+                    <p class="text-zinc-400 text-sm">GOTHAM GALLERY</p>
+                </div>
+                <div class="border-b border-zinc-800 pb-4">
+                    <p class="text-red-500 text-xs font-bold">NOV 05, 2026</p>
+                    <h4 class="text-xl font-bold uppercase font-oswald">SANTIAGO, CHILE</h4>
+                    <p class="text-zinc-400 text-sm">BLONDIE STUDIO</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-red-600 text-black py-12 px-6 text-center font-bold">
+        <h3 class="text-3xl md:text-5xl uppercase font-oswald tracking-tighter mb-4">LET'S SHOOT THE REVOLUTION</h3>
+        <p class="text-sm uppercase tracking-widest mb-6">Available worldwide for Editorial, Fashion, and Music Docs.</p>
+        <div class="flex justify-center space-x-6 text-2xl">
+            <a href="#" class="hover:text-white transition">IG</a>
+            <a href="#" class="hover:text-white transition">YT</a>
+            <a href="#" class="hover:text-white transition">FB</a>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        // Register the ScrollTrigger plugin
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. INTRO / OPENING ANIMATION ---
+            const tlIntro = gsap.timeline();
+            tlIntro.to("#loader-bar", { width: "100%", duration: 1, ease: "power2.inOut" })
+                   .to("#loader-text", { y: 0, duration: 0.6, ease: "power4.out" }, "-=0.3")
+                   .to("#loader", { yPercent: -100, duration: 0.8, ease: "power4.in" }, "+=0.4")
+                   .from("nav", { y: -100, opacity: 0, duration: 0.5 }, "-=0.2")
+                   .from("#hero-bg", { scale: 1.3, duration: 1.5, ease: "power2.out" }, "-=0.5");
+
+
+            // --- 2. INFINITE LOOP MARQUEE ANIMATION ---
+            // Continuous left-scrolling marquee animation loop
+            gsap.to("#marquee", {
+                xPercent: -50,
+                repeat: -1,
+                duration: 20,
+                ease: "none"
+            });
+
+
+            // --- 3. PARALLAX HERO EFFECT ---
+            // Background image moves slower than scroll
+            gsap.to("#hero-bg", {
+                yPercent: 20,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#hero-bg",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+
+
+            // --- 4. SCROLL AND REVEAL SPLIT IMAGES ---
+            // Creates the effect where images slide up slightly faster/slower inside their blocks
+            gsap.utils.toArray(".reveal-img").forEach((img) => {
+                gsap.to(img, {
+                    yPercent: -15,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: img.parentElement,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+            });
+
+
+            // --- 5. STAGGERED TEXT REVEAL ANIMATION ---
+            // Triggers elements dynamically as you scroll down
+            gsap.utils.toArray(".scroll-reveal").forEach((el) => {
+                gsap.from(el, {
+                    opacity: 0,
+                    y: 50,
+                    duration: 0.8,
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                });
+            });
+        });
+        // --- 6. GALLERY PARALLAX SCROLL TILT ---
+// Gives each image component inside the grid an organic lag ratio when scrolling
+gsap.utils.toArray(".gallery-img").forEach((img) => {
+    gsap.fromTo(img, 
+        { yPercent: -8 },
+        { 
+            yPercent: 8,
+            ease: "none",
+            scrollTrigger: {
+                trigger: img.parentElement,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.5
+            }
+        }
+    );
+});
+
+// --- 7. INTERACTIVE LIGHTBOX CONTROLLER ---
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const closeLightbox = document.getElementById('close-lightbox');
+const galleryItems = document.querySelectorAll('.gallery-item');
+
+galleryItems.forEach(item => {
+    item.addEventListener('click', () => {
+        const imgSrc = item.getAttribute('data-image');
+        const imgCaption = item.getAttribute('data-caption');
+        
+        lightboxImg.src = imgSrc;
+        lightboxCaption.textContent = imgCaption;
+        
+        // Open Animation Frame
+        lightbox.classList.remove('pointer-events-none');
+        gsap.to(lightbox, { opacity: 1, duration: 0.4 });
+        gsap.to(lightboxImg, { scale: 1, duration: 0.5, delay: 0.1, ease: "power2.out" });
+    });
+});
+
+// Close Action
+const hideLightbox = () => {
+    lightbox.classList.add('pointer-events-none');
+    gsap.to(lightbox, { opacity: 0, duration: 0.3 });
+    gsap.to(lightboxImg, { scale: 0.95, duration: 0.3 });
+};
+
+closeLightbox.addEventListener('click', hideLightbox);
+lightbox.addEventListener('click', (e) => {
+    if(e.target === lightbox || e.target === lightboxImg.parentElement) {
+        hideLightbox();
+    }
+});
+// --- 8. HORIZONTAL TIMELINE PINNED ANIMATION ---
+const track = document.getElementById("horizontal-track");
+
+gsap.to(track, {
+    // Moves the element left based on how many frames are inside it
+    x: () => -(track.scrollWidth - window.innerWidth),
+    ease: "none",
+    scrollTrigger: {
+        trigger: "#exhibition-pin-space",
+        pin: true,          // Pins the window viewport in place 
+        scrub: 1,           // Links the scroll directly to animation playback frame
+        start: "top top",
+        end: () => "+=" + track.scrollWidth, // Controls scroll speed longevity
+        invalidateOnRefresh: true
+    }
+});
+
+// --- 9. PARALLAX EFFECTS WITHIN HORIZONTAL CAROUSEL ---
+// Subtle depth shifts for backgrounds and elements as the track glides
+gsap.utils.toArray(".exo-bg-text").forEach((bgText) => {
+    gsap.to(bgText, {
+        xPercent: -15,
+        ease: "none",
+        scrollTrigger: {
+            trigger: bgText.closest('.w-screen'),
+            containerAnimation: gsap.getById("horizontal-track"), // Tracks relative horizontal motion context
+            start: "left right",
+            end: "right left",
+            scrub: true
+        }
+    });
+});
+
+gsap.utils.toArray(".exo-img").forEach((img) => {
+    gsap.to(img, {
+        scale: 1,
+        ease: "none",
+        scrollTrigger: {
+            trigger: img.parentElement,
+            start: "left right",
+            end: "right left",
+            scrub: true
+        }
+    });
+});
+
+gsap.utils.toArray(".exo-text").forEach((textBlock) => {
+    gsap.from(textBlock, {
+        opacity: 0,
+        y: 30,
+        duration: 0.6,
+        scrollTrigger: {
+            trigger: textBlock,
+            start: "left 80%",
+            toggleActions: "play none none reverse"
+        }
+    });
+});
+    </script>
+</body>
+</html>
